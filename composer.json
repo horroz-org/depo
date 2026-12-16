@@ -1,0 +1,8 @@
+{
+    "autoload": {
+        "psr-4": {
+            "Core\\": "src/Core/",
+            "Uygulama\\": "src/Uygulama/"
+        }
+    }
+}
