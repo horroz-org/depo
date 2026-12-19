@@ -1,7 +1,8 @@
 <?php
 require_once dirname(__DIR__, 1) . "/src/init.php";
-use \Core\TemplateManager as TM;
-use \Uygulama\Uzman as Uzman;
+use \Uygulama\HizliDepo;
+use \Uygulama\Helper;
+use \Uygulama\Uzman;
 ?>
 <!DOCTYPE html>
 <html lang="tr">
@@ -14,14 +15,15 @@ use \Uygulama\Uzman as Uzman;
     </head>
     <body>
         <h1>Depoya hoş geldiniz oğlum!</h1>
-        
-        <div class="bblok"><div>Bişeyler yükle:</div><a href="./yukle/">Burdan</a></div>
-        
-        <br>
-        <div style="border: none; height: 1px; width: 20%; background-color: gray">
         <br>
         
-        <?php TM::print("footer", ["durum" => "91.2GiB / 18.1TiB", "doluluk" => "0.49%"]) ?>
+        <div class="bblok"><div>Hızlı yükle:</div><a href="./hizli/">Burdan</a></div>
+        <br><br>
+
+        <div style="border: none; height: 1px; width: 20%; background-color: gray"></div>
+        <br><br>
+        
+        <?php Helper::footerBas() ?>
     </body>
 </html>
 

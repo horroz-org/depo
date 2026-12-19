@@ -1,11 +1,18 @@
 .italik {
     font-style: italic;
 }
+
 body {
     font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 button,
+input,
+select,
 input[type="file"],
 input[type="file"]::file-selector-button {
     font: inherit;
@@ -25,4 +32,26 @@ input[type="file"]::file-selector-button {
     flex-direction: row;
     gap: 0.5em;
     width: max-content;
+}
+
+.pubkey-field, .aes-field {
+    display: none;
+}
+
+#not_input {
+    field-sizing: content;
+
+    min-width: 20lh;
+    min-height: 4lh;
+}
+
+#custom_pubkey {
+    field-sizing: content;
+
+    min-width: 25lh;
+    min-height: 12lh;
+}
+
+#footer-duyuru {
+    color: #c00000;
 }

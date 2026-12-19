@@ -2,3 +2,9 @@ vendor/
 
 .env
 Konfigurasyon.php
+
+logs/*
+!logs/.gitkeep
+
+pgp/*
+!pgp/.gitkeep

@@ -10,11 +10,36 @@ define("AUTH_SECRET", "");
 ///////////////  DEPOLAMA
 ////////////
 
-// eğer depolamayı sınırlamak istiyosanız buraya MiB olarak girmeniz lazım.
-define("DEPOLAMA_SINIRI", 1500);
+// ana depo yolu
+define("DEPO_YOLU", "/mnt/depo");
 
-// depolama yapılacak klasör
-define("DEPOLAMA_YOLU", "/mnt/depolama");
+// eğer hızlı yükleme için depolamayı sınırlamak istiyosanız buraya MiB olarak girmeniz lazım.
+define("HIZLI_DEPO_KAPASITE", 4096);
+
+// hızlı yükleme için bilgilendirme cache yolu
+define("HIZLI_DEPO_BILGI_CACHE", "/tmp/hizli-info.cache");
+
+// hızlı yükleme depo bilgi için cache timeout, dakika
+// aslında gerek yok ama nolur nolmaz işte
+define("HIZLI_DEPO_BILGI_CACHE_TIMEOUT", 10);
+
+// hızlı yükleme dosya db (sqlite)
+define("HIZLI_DB", "/mnt/depo/hizli.db");
+
+// hızlı yükleme hazır public keyler
+// default en ustteki
+// "..." => "morraiser" şurdan alır, ki, pgp/morraiser.asc
+define("HIZLI_PUBKEYLER", []);
+
+////////////
+///////////////  ARAYÜZ
+////////////
+
+// footerdaki kırmızı duyuru
+define("FOOTER_DUYURU", "Depolama alanını doldurmayınız lütfen.<br><em>— horroz.org depolama sistemleri şefi</em>");
+
+// footer en alt copyright yazısı
+define("FOOTER_COPYRIGHT", "(c) 2026 Köse Arşivcilik");
 
 ////////////
 ///////////////  LOGGER
