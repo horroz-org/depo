@@ -9,6 +9,10 @@ Sonra:
 ```bash
 composer install
 
+# gpg yukleyin:
+# pkg install gnupg
+# ve benzeri
+
 cp Konfigurasyon.ornek.php Konfigurasyon.php
 # şimdi Konfigurasyon.php düzenleyin
 # hazır pgp keyleri için pgp/ ye .asc uzantılı koyun

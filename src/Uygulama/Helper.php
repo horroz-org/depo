@@ -2,6 +2,7 @@
 namespace Uygulama;
 
 use \Core\TemplateManager as TM;
+use Core\Utils;
 
 class Helper {
     public static function byteHavaliYaz(int $bytes, int $decimals = 2) {
@@ -47,5 +48,11 @@ class Helper {
             "duyuru" => FOOTER_DUYURU,
             "copyright" => FOOTER_COPYRIGHT
         ]);
+    }
+
+    public static function dosyaIDOlustur(){
+        $randomBytes = random_bytes(8);
+        $base62 = strtoupper(Utils::base62Encode($randomBytes));
+        return substr($base62, 0, 4) . "-" . substr($base62, 4, 4);
     }
 }

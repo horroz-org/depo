@@ -26,10 +26,23 @@ define("HIZLI_DEPO_BILGI_CACHE_TIMEOUT", 10);
 // hızlı yükleme dosya db (sqlite)
 define("HIZLI_DB", "/mnt/depo/hizli.db");
 
+////////////
+///////////////  SIFRELEME
+////////////
+
+// gpg & openssl binary
+define("GPG_PATH", "/usr/local/bin/gpg");
+define("OPENSSL_PATH", "/usr/bin/openssl");
+
 // hızlı yükleme hazır public keyler
 // default en ustteki
 // "..." => "morraiser" şurdan alır, ki, pgp/morraiser.asc
 define("HIZLI_PUBKEYLER", []);
+
+// gpg için geçici home
+// örn /var/db/php-gpg:
+// install -d -o www -g www -m 700 /var/db/php-gpg
+define("GPG_HOME", "/var/db/php-gpg");
 
 ////////////
 ///////////////  ARAYÜZ

@@ -83,3 +83,60 @@ async function fetchPubkey(name) {
         throw error;
     }
 }
+
+const yukleButon = document.getElementById("yukle");
+yukleButon.addEventListener("click", function() {
+    dosyaYukle();
+});
+
+// https://stackoverflow.com/questions/47638314/a-javascript-upload-progress-display-in-html5
+function dosyaYukle() {
+    yukleButon.disabled = true;
+
+    var formdata = new FormData();
+
+    formdata.append("dosya", document.getElementById("dosya_input").files[0]);
+    formdata.append("not", document.getElementById("not_input").value);
+    formdata.append("sifreleme", document.getElementById("sifreleme_select").value);
+    var key = "";
+    if(document.getElementById("sifreleme_select").value === "pgp"){
+        key = document.getElementById("custom_pubkey").value;
+    }
+    else if(document.getElementById("sifreleme_select").value === "aes"){
+        key = document.getElementById("aes_input").value;
+    }
+    formdata.append("anahtar", key);
+
+    var request = new XMLHttpRequest();
+    request.upload.addEventListener("progress", (e) => {
+        var fileSize = document.getElementById("dosya_input").files[0].size;
+
+        if (e.loaded <= fileSize) {
+            // noktadan sonraki 2 basamak da olsun
+            var percent = Math.round(e.loaded / fileSize * 10000) / 100;
+
+            document.getElementById("yukleme_durum").textContent = "Yükleme: " + percent + "%";
+        }
+
+        if(e.loaded == e.total){
+            document.getElementById("yukleme_durum").textContent = "Yükleme bitti. Dosya işleniyor...";
+        }
+    });
+
+    request.addEventListener("load", (e) => {
+        yuklemeBitti(request.responseText);
+    });
+
+    request.open("POST", "hizli.php");
+    request.send(formdata);
+}
+
+function yuklemeBitti(responseJson){
+    yukleButon.disabled = false;
+    var response = JSON.parse(responseJson);
+
+    // TODO: eror handling
+
+    document.getElementById("yukleme_durum").textContent = "Yükleme taam: " + response.fid;
+    window.location.href = "dosya.php?d=" + response.fid;
+}

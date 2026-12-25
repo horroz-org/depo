@@ -65,10 +65,12 @@ use \Uygulama\Uzman;
     <div class="aes-field">
         <label for="aes_input">Anahtar:</label>
         <input type="password" name="aes_input" id="aes_input" />
-        <br><br>
+        <br><br><br>
     </div>
 
     <button id="yukle" disabled>Yükle</button>
+    <br>
+    <div id="yukleme_durum" class="bilgi">Hazır.</div>
 
     <br><br>
     <div style="border: none; height: 1px; width: 20%; background-color: gray"></div>

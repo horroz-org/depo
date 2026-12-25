@@ -156,6 +156,36 @@ class Utils {
         return $finalData;
     }
 
+    /**
+     * abi not için yazıyorum, önemli
+     *  
+     * @param array $data $_POST + $_FILES girin buna.
+     */
+    public static function getFormData($data, $checkKeys = [], $defaults = []) {
+        $contentType = strtolower($_SERVER['CONTENT_TYPE'] ?? '');
+
+        if (!str_starts_with($contentType, 'multipart/form-data') && !str_starts_with($contentType, 'application/x-www-form-urlencoded')){
+            OutputManager::error("Bu nası form data oğlum ya? Mal mısın ya?", 400);
+            die();
+        }
+
+        $finalData = [];
+        foreach ($checkKeys as $key) {
+            if (!array_key_exists($key, $data)) {
+                OutputManager::error("'$key' lazım efendiler?", 400);
+                die();
+            }
+            $finalData[$key] = $data[$key];
+        }
+
+        // varsayilanlari da ekle
+        foreach ($defaults as $key => $value) {
+            $finalData[$key] = array_key_exists($key, $data) ? $data[$key] : $value;
+        }
+
+        return $finalData;
+    }
+
     public static function isDebugModeOn(){
         if(php_sapi_name() === "cli"){
             return true;

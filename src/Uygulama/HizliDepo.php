@@ -28,16 +28,25 @@ class HizliDepo {
             }
         }
 
+        return self::cacheYenile();
+    }
+
+    public static function cacheYenile(){
         $cacheYeni = [
             "kullanim" => self::kullanimHesapla(),
             "timestamp" => time()
         ];
         
-        file_put_contents($cacheFile, json_encode($cacheYeni));
+        file_put_contents(HIZLI_DEPO_BILGI_CACHE, json_encode($cacheYeni));
+
         return $cacheYeni;
     }
 
     private static function kullanimHesapla(){
         return array_sum(array_map('filesize', glob(DEPO_YOLU . "/hizli/*")));
+    }
+
+    public static function yeniDosya(string $fid){
+        return DEPO_YOLU . "/hizli/" . $fid . ".bin";
     }
 }
