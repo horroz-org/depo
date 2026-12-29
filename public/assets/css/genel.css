@@ -55,3 +55,11 @@ input[type="file"]::file-selector-button {
 #footer-duyuru {
     color: #c00000;
 }
+
+#tamam_panel{
+    display: none;
+}
+
+#tamam_panel input{
+    field-sizing: content;
+}

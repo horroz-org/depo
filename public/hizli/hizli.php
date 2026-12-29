@@ -86,5 +86,5 @@ HizliDepo::cacheYenile();
 
 OutputManager::outputJSON([
     "fid" => $fid,
-    "sil_sifre" => $silSifre,
+    "sil_sifre" => $silSifre
 ]);

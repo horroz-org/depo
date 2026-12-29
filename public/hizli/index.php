@@ -11,7 +11,7 @@ use \Uygulama\Uzman;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horroz.org depo</title>
+    <title>Horroz.org hızlı depo</title>
 
     <link rel="stylesheet" href="../assets/css/genel.css">
 </head>
@@ -71,13 +71,32 @@ use \Uygulama\Uzman;
     <button id="yukle" disabled>Yükle</button>
     <br>
     <div id="yukleme_durum" class="bilgi">Hazır.</div>
+    
+    <div id="tamam_panel">
+        <br><br>
+        <div style="border: none; height: 1px; width: 20vw; background-color: gray; margin: 0 auto"></div>
+        <br><br>
+
+        <label for="sil_sifre">Dosyayı silmek için şifreniz:</label>
+        <br><br>
+        <input type="password" name="sil_sifre" id="sil_sifre" disabled/>
+        <button id="sil_sifre_goster">(o_o)</button>
+        <button id="sil_sifre_kopyala">Kopyala</button>
+
+        <br><br><br>
+
+        <label for="dosya_url">Dosya linkiniz:</label><br><br>
+        <input type="text" name="dosya_url" id="dosya_url" disabled/><br><br>
+        <button id="dosya_url_kopyala">Kopyala</button>
+    </div>
 
     <br><br>
-    <div style="border: none; height: 1px; width: 20%; background-color: gray"></div>
+    <div style="border: none; height: 1px; width: 20vw; background-color: gray"></div>
     <br><br>
 
     <?php Helper::footerBas() ?>
 
+    <script src="../assets/js/utils.js"></script>
     <script src="../assets/js/hizli.js"></script>
 </body>
 

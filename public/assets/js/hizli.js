@@ -1,22 +1,3 @@
-function havaliByte(bytes, decimals = 2) {
-    const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
-    let value = bytes;
-    let i = 0;
-
-    while (value >= 1024 && i < units.length - 1) {
-        value /= 1024;
-        i++;
-    }
-
-    if (i > 0 && i < units.length - 1 && Number(value.toFixed(decimals)) >= 1024) {
-        value /= 1024;
-        i++;
-    }
-
-    const formatted = (i === 0) ? String(value) : value.toFixed(decimals);
-    return `${formatted} ${units[i]}`;
-}
-
 const dosyaInput = document.getElementById("dosya_input");
 dosyaInput.addEventListener("change", function() {
     const dosya = dosyaInput.files[0];
@@ -89,6 +70,10 @@ yukleButon.addEventListener("click", function() {
     dosyaYukle();
 });
 
+function durumYaz(durum){
+    document.getElementById("yukleme_durum").textContent = durum;
+}
+
 // https://stackoverflow.com/questions/47638314/a-javascript-upload-progress-display-in-html5
 function dosyaYukle() {
     yukleButon.disabled = true;
@@ -115,15 +100,19 @@ function dosyaYukle() {
             // noktadan sonraki 2 basamak da olsun
             var percent = Math.round(e.loaded / fileSize * 10000) / 100;
 
-            document.getElementById("yukleme_durum").textContent = "Yükleme: " + percent + "%";
+            durumYaz("Yükleme: " + percent + "%");
         }
 
         if(e.loaded == e.total){
-            document.getElementById("yukleme_durum").textContent = "Yükleme bitti. Dosya işleniyor...";
+            durumYaz("Yükleme bitti. Dosya işleniyor...");
         }
     });
 
     request.addEventListener("load", (e) => {
+        if(request.status != 200){
+            durumYaz("HATA: " + JSON.parse(request.responseText).error);
+        }
+
         yuklemeBitti(request.responseText);
     });
 
@@ -131,12 +120,42 @@ function dosyaYukle() {
     request.send(formdata);
 }
 
+var fid = "";
+var sil_sifre = "";
+var dosya_url = "";
 function yuklemeBitti(responseJson){
     yukleButon.disabled = false;
     var response = JSON.parse(responseJson);
+    
+    fid = response.fid;
+    sil_sifre = response.sil_sifre;
+    
+    durumYaz("Yükleme taam: " + fid);
+    
+    dosya_url = (new URL('.', window.location.href)).href + "dosya.php?d=" + fid;
 
-    // TODO: eror handling
-
-    document.getElementById("yukleme_durum").textContent = "Yükleme taam: " + response.fid;
-    window.location.href = "dosya.php?d=" + response.fid;
+    document.getElementById("tamam_panel").style.display = "block";
+    document.getElementById("sil_sifre").value = sil_sifre;
+    document.getElementById("dosya_url").value = dosya_url;
 }
+
+const ssGosterButon = document.getElementById("sil_sifre_goster");
+ssGosterButon.addEventListener("click", () => {
+    var el = document.getElementById("sil_sifre");
+    if(el.type == "password"){
+        el.type = "text";
+        ssGosterButon.textContent = "(x_x)";
+    }
+    else{
+        el.type = "password";
+        ssGosterButon.textContent = "(o_o)";
+    }
+});
+
+document.getElementById("sil_sifre_kopyala").addEventListener("click", () => {
+    kopyala(sil_sifre);
+});
+
+document.getElementById("dosya_url_kopyala").addEventListener("click", () => {
+    kopyala(dosya_url);
+});

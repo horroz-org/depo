@@ -61,8 +61,8 @@ class Helper {
         $base62 = strtoupper(Utils::base62Encode($randomBytes));
         $sifre = "";
         for($i = 0; $i < 4; $i++){
+            $sifre .= ($i == 0) ? "" : "-";
             $sifre .= substr($base62, $i * 4, 4);
-            $sifre .= ($i == 4) ? "" : "-";
         }
 
         return $sifre;
