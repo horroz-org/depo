@@ -42,7 +42,7 @@ if($maxCiktiSize > HizliDepo::bosYerAl()){
 $anahtar = $data["anahtar"];
 
 // tamam artık başlayak ozaman
-$uid = Utils::generateUUIDv7();
+// $uid = Utils::generateUUIDv7();
 $fid = Helper::dosyaIDOlustur();
 
 $ciktiDosya = HizliDepo::yeniDosya($fid);
