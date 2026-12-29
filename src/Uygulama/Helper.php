@@ -55,4 +55,16 @@ class Helper {
         $base62 = strtoupper(Utils::base62Encode($randomBytes));
         return substr($base62, 0, 4) . "-" . substr($base62, 4, 4);
     }
+
+    public static function silSifreOlustur(){
+        $randomBytes = random_bytes(16);
+        $base62 = strtoupper(Utils::base62Encode($randomBytes));
+        $sifre = "";
+        for($i = 0; $i < 4; $i++){
+            $sifre .= substr($base62, $i * 4, 4);
+            $sifre .= ($i == 4) ? "" : "-";
+        }
+
+        return $sifre;
+    }
 }

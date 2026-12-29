@@ -49,4 +49,12 @@ class HizliDepo {
     public static function yeniDosya(string $fid){
         return DEPO_YOLU . "/hizli/" . $fid . ".bin";
     }
+
+    public static function dbKoy($orijinalIsim, $not, $sifreleme, $silSifreHash, $hash, $olusumTarihi){
+        $pdo = new \PDO("sqlite:" . HIZLI_DB);
+
+        $sql = "INSERT INTO dosyalar (orijinal_isim, dosya_not, sifreleme, sil_sifre_hash, hash, olusum_tarihi) VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = $pdo->prepare($sql);
+        return $stmt->execute([$orijinalIsim, $not, $sifreleme, $silSifreHash, $hash, $olusumTarihi]);
+    }
 }

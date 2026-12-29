@@ -157,11 +157,9 @@ class Utils {
     }
 
     /**
-     * abi not için yazıyorum, önemli
-     *  
-     * @param array $data $_POST + $_FILES girin buna.
+     * yine çekiştirdik bıraktık lazım olan bişey zaten bu
      */
-    public static function getFormData($data, $checkKeys = [], $defaults = []) {
+    public static function getFormData($checkKeys = [], $defaults = []) {
         $contentType = strtolower($_SERVER['CONTENT_TYPE'] ?? '');
 
         if (!str_starts_with($contentType, 'multipart/form-data') && !str_starts_with($contentType, 'application/x-www-form-urlencoded')){
@@ -169,6 +167,7 @@ class Utils {
             die();
         }
 
+        $data = $_POST + $_FILES;
         $finalData = [];
         foreach ($checkKeys as $key) {
             if (!array_key_exists($key, $data)) {

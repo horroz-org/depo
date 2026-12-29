@@ -71,12 +71,12 @@ function hizliDBOlustur() {
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS dosyalar (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            orijinalisim TEXT NOT NULL,
-            ip TEXT NOT NULL,
+            orijinal_isim TEXT NOT NULL,
+            dosya_not TEXT NOT NULL,
             sifreleme TEXT NOT NULL,
-            silhash TEXT NOT NULL,
+            sil_sifre_hash TEXT NOT NULL,
             hash TEXT NOT NULL,
-            timestamp DATE UNIQUE NOT NULL
+            olusum_tarihi TIMESTAMP NOT NULL
         )
     ");
 

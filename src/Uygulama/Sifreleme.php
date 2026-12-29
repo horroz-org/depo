@@ -1,6 +1,8 @@
 <?php
 namespace Uygulama;
 
+use Exception;
+
 class Sifreleme {
     public static function pgpSifrele($inputDosya, $ciktiDosya, $pubkeyPath){
         $cmd = [GPG_PATH, "--homedir", GPG_HOME, "--batch", "--yes", "--quiet",
@@ -22,6 +24,10 @@ class Sifreleme {
             }
 
             throw new \RuntimeException("GPG hatasi: $error");
+        }
+
+        if(!file_exists($ciktiDosya)){
+            throw new Exception("GPG shit ancak return 0. Dosya izin hatası filandır.");
         }
     }
 
@@ -50,6 +56,10 @@ class Sifreleme {
 
         if (proc_close($process) !== 0) {
             throw new \RuntimeException("OpenSSL hatasi: $error");
+        }
+
+        if(!file_exists($ciktiDosya)){
+            throw new Exception("OpenSSL shit ancak return 0. Dosya izin hatası filandır.");
         }
     }
 }
